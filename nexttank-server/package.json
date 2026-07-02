@@ -1,0 +1,25 @@
+{
+  "name": "nexttank-server",
+  "version": "1.0.0",
+  "description": "Server for collecting and serving fuel price statistics from Tankerkoenig API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "fetch": "node -e \"require('dotenv').config(); const {getDb}=require('./src/database'); const {fetchAndStorePrices,fetchAndStoreStationDetails}=require('./src/fetcher'); getDb(); fetchAndStoreStationDetails().then(()=>fetchAndStorePrices()).then(()=>process.exit(0))\""
+  },
+  "keywords": ["tankstelle", "fuel", "prices", "tankerkoenig"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "node-cron": "^4.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

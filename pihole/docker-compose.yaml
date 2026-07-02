@@ -1,0 +1,35 @@
+---
+services:
+  pihole:
+    container_name: pihole
+    image: docker.io/pihole/pihole:latest
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      #- "67:67/udp"
+    environment:
+      - TZ='CET'
+      - FTLCONF_webserver_api_password=${FTLCONF_webserver_api_password}
+      - FTLCONF_dns_listeningMode=all
+      #- FTLCONF_dns_upstreams='8.8.8.8;8.8.4.4'
+    volumes:
+      - './config/etc-pihole:/etc/pihole'
+      - './config/etc-dnsmasq.d:/etc/dnsmasq.d'
+    networks:
+      - frontend
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.pihole.loadBalancer.server.port=80
+      - traefik.http.routers.pihole-http.service=pihole
+      - traefik.http.routers.pihole-http.rule=Host(`pihole.home.joostgroen.eu`)
+      - traefik.http.routers.pihole-http.entrypoints=web
+      - traefik.http.routers.pihole-https.service=pihole
+      - traefik.http.routers.pihole-https.rule=Host(`pihole.home.joostgroen.eu`)
+      - traefik.http.routers.pihole-https.entrypoints=websecure
+      - traefik.http.routers.pihole-https.tls=true
+      - traefik.http.routers.pihole-https.tls.certresolver=cloudflare
+    restart: unless-stopped
+
+networks:
+  frontend:
+    external: true

@@ -1,0 +1,18 @@
+---
+services:
+  nginx:
+    container_name: nginx-demo-1
+    image: nginx:latest
+    networks:
+      - frontend
+    labels:
+      - traefik.enable=true
+      # - traefik.http.routers.nginx-http.rule=Host(`nginx.joostgroen.eu`)
+      # - traefik.http.routers.nginx-http.entrypoints=web
+      - traefik.http.routers.nginx-https.tls.certresolver=cloudflare
+      - traefik.http.routers.nginx-https.entrypoints=websecure
+      - traefik.http.routers.nginx-https.rule=Host(`nginx.joostgroen.eu`) || Host(`test-2.joostgroen.eu`)
+    restart: unless-stopped
+networks:
+  frontend:
+    external: true

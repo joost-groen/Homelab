@@ -1,0 +1,29 @@
+---
+services:
+  changedetection:
+    image: lscr.io/linuxserver/changedetection.io:latest
+    container_name: changedetection
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=CET
+      - BASE_URL=changedetection.home.joostgroen.eu	
+      # - PLAYWRIGHT_DRIVER_URL= #optional
+    volumes:
+      - ./config:/config
+    # ports:
+    #   - 5000:5000
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.changedetection-https.rule=Host(`changedetection.home.joostgroen.eu`)
+      - traefik.http.routers.changedetection-https.entrypoints=websecure
+      - traefik.http.routers.changedetection-https.tls=true
+      - traefik.http.routers.changedetection-https.tls.certresolver=cloudflare
+      - traefik.http.services.changedetection.loadbalancer.server.port=5000
+    restart: unless-stopped
+    networks:
+      - frontend
+
+networks:
+  frontend:
+    external: true

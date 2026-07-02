@@ -1,0 +1,22 @@
+services:
+  homer:
+    image: docker.io/b4bz/homer:latest
+    container_name: homer
+    environment:
+      - TZ=Etc/UTC
+    volumes:
+      - ./assets:/www/assets
+    networks:
+      - frontend
+    labels:
+      - traefik.enable=true
+      - traefik.http.services.homer.loadbalancer.server.port=8080
+      - traefik.http.routers.homer-https.rule=Host(`homer.home.joostgroen.eu`)
+      - traefik.http.routers.homer-https.entrypoints=websecure
+      - traefik.http.routers.homer-https.tls=true
+      - traefik.http.routers.homer-https.tls.certresolver=cloudflare
+    restart: 'unless-stopped'
+
+networks:
+  frontend:
+    external: true

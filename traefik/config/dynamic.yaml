@@ -1,0 +1,31 @@
+http:
+  routers:
+    proxmox:
+      entryPoints:
+        - websecure
+      rule: "Host(`proxmox-1.joostgroen.eu`)"
+      service: proxmox-svc
+      middlewares:
+        - proxmox-headers
+      tls:
+        certResolver: cloudflare
+
+  services:
+    proxmox-svc:
+      loadBalancer:
+        servers:
+          - url: "https://192.168.178.89:8006"
+        serversTransport: proxmox-transport
+
+  middlewares:
+    proxmox-headers:
+      headers:
+        customRequestHeaders:
+          X-Forwarded-Proto: "https"
+          X-Forwarded-Host: "proxmox-1.joostgroen.eu"
+          X-Forwarded-Port: "443"
+        sslRedirect: true
+
+  serversTransports:
+    proxmox-transport:
+      insecureSkipVerify: true

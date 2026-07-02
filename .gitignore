@@ -1,0 +1,37 @@
+# Secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/*secret*
+**/*token*
+**/*.pem
+**/*.key
+**/*.crt
+**/*.p12
+**/*.pfx
+
+# Runtime state and service data
+jellyfin/config/
+jellyfin/cache/
+plex/config/
+pihole/config/
+changedetection/config/
+nextcloud/postgres/
+navidrome/data/
+minecraft/minecraft-data/
+traefik/data/
+authentik/media/
+authentik/certs/
+**/cache/
+**/logs/
+**/log/
+**/*.log
+**/*.sqlite
+**/*.db
+
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/coverage/

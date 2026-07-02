@@ -1,0 +1,32 @@
+---
+services:
+  plex:
+    image: lscr.io/linuxserver/plex:latest
+    network_mode: host
+    container_name: plex
+    environment:
+      - PUID=999
+      - PGID=987
+      - TZ=Etc/UTC
+      - VERSION=docker
+      - PLEX_CLAIM=${PLEX_CLAIM}
+    volumes:
+      - ./config:/config
+      - /mnt/data/jellyfin/tv-shows:/tv
+      - /mnt/data/jellyfin/movies:/movies
+      - /mnt/data/jellyfin/music:/music
+    restart: unless-stopped
+    # networks:
+    #   - frontend
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.plex-websecure.rule=Host(`plex.home.joostgroen.eu`)
+    #   - traefik.http.routers.plex-websecure.entrypoints=websecure
+    #   - traefik.http.services.plex-websecure.loadbalancer.server.port=32400
+    #   - traefik.http.routers.plex-websecure.tls.certresolver=cloudflare
+    ports:
+      - 32400:32400/tcp
+
+# networks:
+#   frontend:
+#     external: true

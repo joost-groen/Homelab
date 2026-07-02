@@ -1,0 +1,25 @@
+services:
+  portainer:
+    container_name: portainer
+    image: portainer/portainer-ce:lts
+    restart: unless-stopped
+    command: -H unix:///var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.portainer-websecure.rule=Host(`portainer.home.joostgroen.eu`)
+      - traefik.http.routers.portainer-websecure.entrypoints=websecure
+      - traefik.http.services.portainer-websecure.loadbalancer.server.port=9000
+      - traefik.http.routers.portainer-websecure.tls.certresolver=cloudflare
+    networks:
+      - frontend
+
+volumes:
+  portainer_data:
+    name: portainer_data
+
+networks:
+  frontend:
+    external: true

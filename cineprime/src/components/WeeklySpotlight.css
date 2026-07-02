@@ -1,0 +1,27 @@
+.weekly-spotlight {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.weekly-spotlight__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weekly-spotlight__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.weekly-spotlight__list--collections {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+@media (max-width: 640px) {
+    .weekly-spotlight__list {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
